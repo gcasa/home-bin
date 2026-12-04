@@ -3,10 +3,10 @@
 # set up mount directory
 echo "Setting up"
 if [ -e /Volumes/heron_next ]; then
-	sudo rmdir 2> /dev/null /Volumes/heron_next
+	sudo rmdir 2> /dev/null /Volumes/heron_next2
 fi
-sudo mkdir 2> /dev/null /Volumes/heron_next
-sudo chmod 0777 /Volumes/heron_next
+sudo mkdir 2> /dev/null /Volumes/heron_next2
+sudo chmod 0777 /Volumes/heron_next2
 # sudo chmod 0777 .
   
 # mount...
@@ -16,7 +16,7 @@ sudo mount -t nfs -o noresvport,rw,nolock,udp,nfsvers=2 mother-os42-vm:/Users/he
 
 if [ "$?" != "0" ]; then
 	echo "Error mounting... removing dir"
-	sudo rmdir 2> /dev/null /Volumes/heron_next
+	sudo rmdir 2> /dev/null /Volumes/heron_next2
 fi
 
 exit 0
