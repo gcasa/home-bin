@@ -1,7 +1,30 @@
 #!/bin/sh
 
-PWD=`pwd`
-REPONAME=`basename ${PWD}`
+usage() {
+    echo "Usage: new_repo [organization]"
+}
+
+if [ "$#" -gt 1 ]; then
+    usage >&2
+    exit 1
+fi
+
+case "${1-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+esac
+
+ORG=${1-gcasa}
+case "$ORG" in
+    ''|*[!a-zA-Z0-9-]*|-*)
+        echo "Invalid GitHub organization: $ORG" >&2
+        exit 1
+        ;;
+esac
+
+REPONAME=$(basename "$PWD")
 
 # git
 if 
@@ -33,7 +56,7 @@ echo "obj" >> .gitignore
 git add .gitignore
 git add *
 git commit -am "Add initial files"
-git remote add origin git@github.com:gcasa/${REPONAME}.git
+git remote add origin "git@github.com:${ORG}/${REPONAME}.git"
 git branch -M main
 git push -u origin main
 
